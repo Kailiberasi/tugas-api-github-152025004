@@ -60,3 +60,24 @@ if data is not None:
     tampilkan_profil(data)
 else:
     print("User tidak ditemukan.")
+
+username = input("Masukkan username GitHub: ")
+
+data = ambil_user(username)
+
+if data is None:
+    print("User tidak ditemukan.")
+else:
+    tampilkan_profil(data)
+
+    repos = ambil_repo(username)
+
+    if repos is not None:
+        print("\n===== 5 REPOSITORY TERATAS =====")
+
+        for repo in repos[:5]:
+            print("Nama Repository:", repo["name"])
+            print("Bahasa:", repo["language"])
+            print("--------------------")
+    else:
+        print("Gagal mengambil repository.")
