@@ -1,4 +1,3 @@
-
 import requests
 
 
@@ -7,21 +6,10 @@ def ambil_user(username):
 
     respons = requests.get(url, timeout=10)
 
-    print("Status Code:", respons.status_code)
-    print("Pesan GitHub:", respons.text)
-
     if respons.status_code == 200:
         return respons.json()
 
     return None
-
-
-data = ambil_user("Kailiberasi")
-
-if data is not None:
-    print("\nUsername:", data["login"])
-else:
-    print("\nGagal mengambil data profil.")
 
 
 def ambil_repo(username):
@@ -35,16 +23,6 @@ def ambil_repo(username):
     return None
 
 
-repos = ambil_repo("Kailiberasi")
-
-if repos is not None:
-    for repo in repos[:5]:
-        print("Nama Repository:", repo["name"])
-        print("Bahasa:", repo["language"])
-else:
-    print("Gagal mengambil repository.")
-
-
 def tampilkan_profil(data):
     print("\n===== PROFIL GITHUB =====")
     print("Username     :", data["login"])
@@ -54,12 +32,6 @@ def tampilkan_profil(data):
     print("Following    :", data["following"])
     print("Created At   :", data["created_at"])
 
-data = ambil_user("Kailiberasi")
-
-if data is not None:
-    tampilkan_profil(data)
-else:
-    print("User tidak ditemukan.")
 
 username = input("Masukkan username GitHub: ")
 
