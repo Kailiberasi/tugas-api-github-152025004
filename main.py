@@ -35,7 +35,6 @@ def ambil_repo(username):
     return None
 
 
-# Tes ambil_repo
 repos = ambil_repo("Kailiberasi")
 
 if repos is not None:
@@ -44,3 +43,20 @@ if repos is not None:
         print("Bahasa:", repo["language"])
 else:
     print("Gagal mengambil repository.")
+
+
+def tampilkan_profil(data):
+    print("\n===== PROFIL GITHUB =====")
+    print("Username     :", data["login"])
+    print("Nama         :", data["name"])
+    print("Public Repos :", data["public_repos"])
+    print("Followers    :", data["followers"])
+    print("Following    :", data["following"])
+    print("Created At   :", data["created_at"])
+
+data = ambil_user("Kailiberasi")
+
+if data is not None:
+    tampilkan_profil(data)
+else:
+    print("User tidak ditemukan.")
